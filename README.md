@@ -20,9 +20,7 @@ A minimalistic monochrome shopping cart application built using React, Vite, Nod
 
 ---
 
-# Installation & Setup
-
-## Backend Setup
+# Backend Installation & Run
 
 ```bash
 cd backend
@@ -38,7 +36,7 @@ http://localhost:5000
 
 ---
 
-## Frontend Setup
+# Frontend Installation & Run
 
 ```bash
 cd frontend
@@ -58,10 +56,10 @@ http://localhost:5173
 
 Create a `.env` file inside the `/backend` directory.
 
-| Variable | Purpose | Example |
-|---|---|---|
-| `JWT_SECRET` | Secret key used for signing JWT authentication tokens | `supersecretkey` |
-| `PORT` | Backend server port | `5000` |
+| Variable | Purpose |
+|---|---|
+| `JWT_SECRET` | Secret key used for signing and verifying JWT authentication tokens |
+| `PORT` | Port used by the backend server |
 
 Example:
 
@@ -84,11 +82,11 @@ PORT=5000
 
 ---
 
-# Technical Approach & Architecture
+# Technical Approach
 
 ## Real-Time Inventory Validation
 
-The frontend actively compares inventory stock against the quantity already present in the user's cart before dispatching API requests. This prevents over-purchasing locally and reduces invalid backend operations.
+The frontend compares inventory stock against the quantity already present in the user's cart before dispatching API requests. This prevents over-purchasing locally and reduces invalid backend operations.
 
 ## Persistent Relational Storage
 
@@ -104,30 +102,23 @@ JWT-based authentication is used to isolate cart sessions between users and secu
 
 ---
 
-# Future Improvements
+# Known Limitations / Future Improvements
 
-Given additional development time, the following enhancements would be added:
+Given additional development time, the following improvements would be implemented:
 
-1. **Atomic Database Transactions**
-   - Wrap inventory updates and checkout flows inside transaction blocks to prevent race conditions.
+1. Atomic database transactions to prevent race conditions during simultaneous checkouts.
 
-2. **Global State Management**
-   - Move state handling into React Context or Zustand for cleaner shared state logic.
+2. Global frontend state management using React Context or Zustand.
 
-3. **Testing Infrastructure**
-   - Add API integration testing using Jest and Supertest.
-   - Add frontend testing using Vitest.
+3. Comprehensive API and frontend testing using Jest, Supertest, and Vitest.
 
-4. **Deployment Pipeline**
-   - Docker support
-   - CI/CD workflows
-   - Production environment configuration
+4. Production deployment pipeline with Docker and CI/CD support.
 
-5. **Improved User Experience**
-   - Product search and filtering
-   - Order history
-   - Payment gateway integration
-   - Responsive mobile optimization
+5. Additional user features including:
+   - product search and filtering
+   - order history
+   - payment gateway integration
+   - improved mobile responsiveness
 
 ---
 
